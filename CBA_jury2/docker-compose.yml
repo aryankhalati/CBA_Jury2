@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  sum-service:
+    build: ./sum-service
+    networks:
+      - jury-network
+
+  client-app:
+    build: ./client-app
+    depends_on:
+      - sum-service
+    environment:
+      - NUM_A=15
+      - NUM_B=25
+    networks:
+      - jury-network
+
+networks:
+  jury-network:
+    driver: bridge
